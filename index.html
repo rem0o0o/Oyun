@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100d18">
+<meta name="description" content="Hedefleri yakala, isabet serisi yap ve refleks rekorunu kır.">
+<title>Tam İsabet — Refleks Oyunu</title>
+<link rel="stylesheet" href="style.css">
+<script src="game.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <header class="mast">
+    <a href="./" class="brand"><span class="brand-mark" aria-hidden="true">◎</span>TAM İSABET<span class="brand-dot">.</span></a>
+    <button class="utility" id="sound" type="button" aria-pressed="false"><span aria-hidden="true">♫</span> <span id="soundLabel">Ses kapalı</span></button>
+  </header>
+  <main>
+    <section class="scoreboard" aria-label="Oyun istatistikleri">
+      <div class="stat"><span>SKOR</span><strong id="score">000</strong></div>
+      <div class="stat timer"><span>KALAN SÜRE</span><strong><span id="time">30</span><small> sn</small></strong></div>
+      <div class="stat"><span>İSABET</span><strong id="accuracy">—</strong></div>
+      <div class="stat best"><span>EN İYİ</span><strong id="best">000</strong></div>
+    </section>
+    <section class="arena" id="arena" aria-label="Oyun alanı">
+      <div class="progress" aria-hidden="true"><div id="progress"></div></div>
+      <div class="edge tl"></div><div class="edge tr"></div><div class="edge bl"></div><div class="edge br"></div>
+      <div class="decor decor-left" aria-hidden="true">⊕</div><div class="decor decor-right" aria-hidden="true">⊕</div>
+      <div class="overlay" id="overlay">
+        <div class="emblem" aria-hidden="true"><i></i><b></b><span></span></div>
+        <h1 id="title">Tam İsabet<span>.</span></h1>
+        <p id="description">Hedeflere tıkla veya dokun. İsabet serisiyle puanını katla.</p>
+        <p id="result" hidden></p>
+        <button class="primary" id="start" type="button">Oyunu başlat</button>
+      </div>
+      <button id="target" class="target" aria-label="Hedef" tabindex="-1" hidden></button>
+      <div id="reticle" class="reticle" aria-hidden="true" hidden></div>
+      <div id="feedback" class="feedback" aria-hidden="true"></div>
+    </section>
+    <div class="controls">
+      <fieldset><legend>Zorluk</legend><div class="modes">
+        <label><input type="radio" name="mode" value="easy"><span>Kolay</span></label>
+        <label><input type="radio" name="mode" value="normal" checked><span>Normal</span></label>
+        <label><input type="radio" name="mode" value="hard"><span>Zor</span></label>
+      </div></fieldset>
+      <div class="round-controls"><span id="streak">Seri <b>0</b></span><button class="utility" id="pause" type="button" disabled>Duraklat</button></div>
+    </div>
+    <footer><span><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> Nişan · <kbd>Boşluk</kbd> Vur</span><span><kbd>Esc</kbd> Duraklat</span></footer>
+    <div id="announcement" class="sr-only" role="status"></div>
+  </main>
+</div>
+</body>
+</html>
